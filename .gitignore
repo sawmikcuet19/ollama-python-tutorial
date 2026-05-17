@@ -1,0 +1,35 @@
+# ==============================================================================
+# Ollama Project Suite - gitignore File
+# ==============================================================================
+
+# Virtual Environment
+.venv/
+venv/
+env/
+ENV/
+dist/
+build/
+*.egg-info/
+
+# Python Caches & Bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Benchmarking & Stress-Testing JSON Outputs
+benchmark_results.json
+granite_stress_test_results.json
+
+# IDEs, Editors & System Metadata
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini

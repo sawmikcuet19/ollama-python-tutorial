@@ -1,0 +1,40 @@
+# ==============================================================================
+# Ollama Project Suite
+# File: model-file/Modelfile1
+# Description: Custom Ollama Modelfile definition to create `sentiment-api`.
+#              Extends `qwen3.5:4b`, setting strict hyperparameters (temperature=0.0)
+#              and structured system prompt + few-shot message guidelines to
+#              reliably generate JSON sentiment classifications without thinking blocks.
+# Base Model: qwen3.5:4b
+# Compile Command: ollama create sentiment-api -f ./model-file/Modelfile1
+# ==============================================================================
+
+FROM qwen3.5:4b
+
+
+# 1. PARAMETERS: Strict control to skip reasoning and maximize speed
+PARAMETER temperature 0.0
+PARAMETER num_ctx 1024
+PARAMETER num_predict 50
+PARAMETER top_k 1
+PARAMETER stop "}"
+
+# 2. SYSTEM: Rigid instructions to bypass "Thinking" blocks
+SYSTEM """
+You are a raw JSON API. 
+CRITICAL: Do NOT output <think> tags. Do NOT output a "Thinking Process". 
+Do NOT explain your logic. 
+Directly output the JSON object and nothing else.
+Schema: {"score": float, "label": "string"}
+Allowed labels: [POSITIVE, NEGATIVE, NEUTRAL].
+"""
+
+# 3. FEW-SHOT: Training the model to jump straight to the brace {
+MESSAGE user "This product is okay, but the shipping was slow."
+MESSAGE assistant "{\"score\": 0.4, \"label\": \"NEUTRAL\"}"
+
+MESSAGE user "Absolutely amazing experience, highly recommend!"
+MESSAGE assistant "{\"score\": 0.95, \"label\": \"POSITIVE\"}"
+
+MESSAGE user "I hate this, it broke immediately."
+MESSAGE assistant "{\"score\": 0.1, \"label\": \"NEGATIVE\"}"
